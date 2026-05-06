@@ -1,82 +1,22 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CineList - Meus Filmes</title>
-    <style>
-        body {
-            background-color: #121212;
-            color: #e0e0e0;
-            font-family: 'Segoe UI', sans-serif;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 40px;
-        }
-        h1 {
-            color: #ffcc00; /* Dourado */
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            border-bottom: 2px solid #ffcc00;
-            padding-bottom: 10px;
-        }
-        #lista-filmes {
-            list-style: none;
-            padding: 0;
-            width: 100%;
-            max-width: 400px;
-        }
-        li {
-            background: #1e1e1e;
-            margin: 10px 0;
-            padding: 15px;
-            border-radius: 8px;
-            border-left: 6px solid #ffcc00;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
-            transition: 0.3s;
-        }
-        li:hover {
-            transform: scale(1.05);
-            background: #252525;
-        }
-        .icone { font-size: 1.2rem; }
-    </style>
+    <title>Lista de Filmes Simples</title>
 </head>
 <body>
-
-    <h1>🎬 CineList Favoritos</h1>
-    <ul id="lista-filmes">
-        </ul>
-
+    <h1>Meus Filmes Favoritos</h1>
+    <ul id="lista"></ul>
     <script>
-        
-        const meusFilmes = [
-            "Interestelar",
-            "O Poderoso Chefão",
-            "Matrix",
-            "Cidade de Deus",
-            "O Senhor dos Anéis",
-            "Pulp Fiction"
-        ];
-
-        const containerLista = document.getElementById('lista-filmes');
-
-        
-        meusFilmes.forEach((filme) => {
-            const itemLista = document.createElement('li');
-            
-            
-            itemLista.innerHTML = `
-                <span>${filme}</span>
-                <span class="icone">🍿</span>
-            `;
-            
-            containerLista.appendChild(itemLista);
+        var filmes = ["Harry Potter", "Vingadores", "Shrek", "Avatar"];
+   
+        var elementoLista = document.getElementById("lista");
+ 
+        filmes.forEach(function(nomeDoFilme) {    
+            var item = document.createElement("li"); 
+            item.textContent = nomeDoFilme;   
+            elementoLista.appendChild(item);
         });
     </script>
+
 </body>
 </html>
